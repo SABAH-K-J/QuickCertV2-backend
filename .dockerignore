@@ -1,0 +1,17 @@
+# Dockerfile build context ignores
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+.git/
+.gitignore
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+uploads/
+generated/

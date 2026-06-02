@@ -1,0 +1,132 @@
+# =============================================================================
+# QuickCertV2 — .gitignore
+# Covers: Python/FastAPI backend + React/Vite frontend
+# =============================================================================
+
+
+# =============================================================================
+# Python / FastAPI (backend)
+# =============================================================================
+
+# Virtual environment — never commit this; recreate with: pip install -r requirements.txt
+backend/venv/
+venv/
+.venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# Environment variables — contains secrets (DB URLs, API keys, etc.)
+.env
+.env.*
+!.env.example
+
+# SQLite database files — local data, not source code
+*.db
+*.sqlite
+*.sqlite3
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# MyPy / type checkers
+.mypy_cache/
+.dmypy.json
+
+# Ruff / linting
+.ruff_cache/
+
+
+# =============================================================================
+# Runtime output directories (backend)
+# =============================================================================
+
+# Generated certificates — output artefacts, not source
+backend/generated/
+
+# Uploaded files — user content, not source code
+backend/uploads/templates/
+backend/uploads/elements/
+
+# Keep the upload subdirectories tracked so the folders exist on a fresh clone
+!backend/uploads/.gitkeep
+!backend/generated/.gitkeep
+
+
+# =============================================================================
+# Node.js / React / Vite (frontend)
+# =============================================================================
+
+# Dependencies — recreate with: npm install
+node_modules/
+frontend/node_modules/
+
+# Vite build output
+frontend/dist/
+frontend/.vite/
+
+# Local Vite cache
+frontend/.cache/
+
+# npm / yarn lock files you may not want to track (keep package-lock.json)
+# Uncomment if using yarn:
+# yarn.lock
+
+
+# =============================================================================
+# IDEs & editors
+# =============================================================================
+
+# VS Code workspace settings (keep .vscode/extensions.json if you share extensions)
+.vscode/*
+!.vscode/extensions.json
+
+# JetBrains (PyCharm, WebStorm, etc.)
+.idea/
+
+# Vim swap files
+*.swp
+*.swo
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Windows thumbnail cache
+Thumbs.db
+desktop.ini
+
+
+# =============================================================================
+# Logs
+# =============================================================================
+
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# =============================================================================
+# Misc
+# =============================================================================
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
