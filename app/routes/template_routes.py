@@ -161,6 +161,15 @@ async def update_background(
     safe_name = sanitize_filename(file.filename or "background.png")
     file_path = image_service.save_uploaded_file(content, "uploads/templates", safe_name)
 
+    # The sheet's pixel size is the canvas size; keep it in sync so normalised
+    # element coordinates resolve against the new image immediately.
+    try:
+        with Image.open(file_path) as img:
+            width, height = img.size
+    except Exception:
+        logger.exception("Could not read dimensions of new background '%s'", file_path)
+        raise HTTPException(status_code=400, detail="Uploaded background is not a readable image.")
+
     # Remove the old background file if it exists
     if template.background_image and os.path.exists(template.background_image):
         try:
@@ -169,6 +178,8 @@ async def update_background(
             logger.warning("Could not remove old background '%s': %s", template.background_image, e)
 
     template.background_image = file_path
+    template.width = width
+    template.height = height
     db.commit()
     db.refresh(template)
     return template

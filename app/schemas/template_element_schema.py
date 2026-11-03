@@ -34,6 +34,7 @@ class TemplateElementResponse(BaseModel):
 
 class TemplateElementUpdate(BaseModel):
     element_type: str | None = None
+    placeholder_type: str | None = None
     content: str | None = None
     x: float | None = None
     y: float | None = None
