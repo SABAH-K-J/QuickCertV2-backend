@@ -58,7 +58,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create all database tables that don't yet exist (safe to call on every startup)
+# Note: database tables are managed via Alembic migrations (`alembic upgrade head`),
+# rather than calling Base.metadata.create_all() automatically on startup.
 
 # ── Rate limiter ──────────────────────────────────────────────────────────────
 limiter = Limiter(key_func=get_remote_address)
